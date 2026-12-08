@@ -1,0 +1,3 @@
+# Separate GPU environment; do not install into the application environment.
+vllm==0.18.1
+bitsandbytes==0.49.2

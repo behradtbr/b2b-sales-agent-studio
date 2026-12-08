@@ -1,0 +1,34 @@
+services:
+  sales-desk:
+    build: .
+    ports:
+      - "127.0.0.1:8086:8086"
+    environment:
+      SALES_OPERATOR_TOKEN: ${SALES_OPERATOR_TOKEN:?Set a long operator token}
+      SALES_INGRESS_TOKEN: ${SALES_INGRESS_TOKEN:-}
+      SALES_DB: /app/runtime/sales.sqlite3
+      CRM_MODE: ${CRM_MODE:-sandbox}
+      CRM_TOKEN: ${CRM_TOKEN:-}
+      CRM_URL: ${CRM_URL:-}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      QWEN_URL: ${QWEN_URL:-http://host.docker.internal:8016/v1}
+      JUDGE_URL: ${JUDGE_URL:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - sales-data:/app/runtime
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8086/health',timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+volumes:
+  sales-data:

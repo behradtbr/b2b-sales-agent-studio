@@ -1,0 +1,8 @@
+[
+ {"id":"D001","scenario":"normal","expected_state":"delivered","expected_attempts":1},
+ {"id":"D002","scenario":"duplicate","expected_state":"delivered","expected_attempts":1},
+ {"id":"D003","scenario":"transient_recovery","expected_state":"delivered","expected_attempts":2},
+ {"id":"D004","scenario":"restart_after_claim","expected_state":"delivered","expected_attempts":2},
+ {"id":"D005","scenario":"permanent_failure","expected_state":"failed","expected_attempts":1},
+ {"id":"D006","scenario":"retry_budget","expected_state":"failed","expected_attempts":8}
+]

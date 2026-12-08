@@ -1,0 +1,7 @@
+# Separate GPU environment; select the correct CUDA wheel index for this driver.
+torch==2.12.1
+transformers==5.20.2
+bitsandbytes==0.49.2
+accelerate==1.14.0
+fastapi==0.141.1
+uvicorn==0.52.0
